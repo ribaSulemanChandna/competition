@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ONE BAG OF BLOOD
 
 **Every Drop Counts. Every Second Matters.**
@@ -145,3 +146,7 @@ cd frontend && npm run build
 - [x] **Stage 8:** Interactive Karachi map, hospital directory, alerts & Urdu support
 - [x] **Stage 9:** Admin dashboard, verification & analytics
 - [x] **Stage 10:** End-to-end testing, responsive fixes & hackathon documentation
+=======
+# competition
+Full Stack Web Application with Frontend, Backend, and Database Integration. 
+>>>>>>> 39221e2f2082fd8758be2a50b1c07f66cbaae48c
