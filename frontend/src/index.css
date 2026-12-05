@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+:root {
+  --neo-bg-midnight: #030712;
+  --neo-bg-navy: #081126;
+  --neo-surface-glass: rgba(11, 19, 40, 0.72);
+  --neo-surface-strong: rgba(8, 15, 32, 0.9);
+  --neo-red-primary: #ef4444;
+  --neo-red-deep: #991b1b;
+  --neo-cyan-accent: #22d3ee;
+  --neo-border-subtle: rgba(148, 163, 184, 0.16);
+  color-scheme: dark;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", "Noto Nastaliq Urdu", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  color: #e2e8f0;
+  background-color: var(--neo-bg-midnight);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(220, 38, 38, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 10%, rgba(6, 182, 212, 0.12), transparent 60%),
+    linear-gradient(180deg, #030712 0%, #070e20 55%, #030712 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+[dir="rtl"] body {
+  line-height: 1.8;
+}
+
+option {
+  background-color: #0b1328;
+  color: #f1f5f9;
+}
+
+*:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Neo-Medical Glass Surfaces & 3D Depth */
+.neo-glass {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(7, 13, 29, 0.68));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.neo-glass-strong {
+  background: linear-gradient(155deg, rgba(13, 21, 42, 0.92), rgba(5, 10, 24, 0.94));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 25px 60px -15px rgba(0, 0, 0, 0.78),
+    0 0 36px -12px rgba(239, 68, 68, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.neo-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.neo-glow-red {
+  box-shadow:
+    0 12px 32px -8px rgba(220, 38, 38, 0.55),
+    0 0 22px -4px rgba(239, 68, 68, 0.35);
+}
+
+.neo-glow-cyan {
+  box-shadow:
+    0 10px 28px -8px rgba(34, 211, 238, 0.32),
+    inset 0 1px 0 rgba(34, 211, 238, 0.25);
+}
+
+/* Magnetic / Elevated Interactive Button */
+.neo-btn-magnetic {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neo-btn-magnetic:hover {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+
+.neo-btn-magnetic:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Subtle 3D Chip for Blood Groups */
+.neo-3d-chip {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .neo-3d-chip:hover {
+    transform: translateY(-4px) rotateX(6deg);
+  }
+}
+
+/* Keyframes */
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes neo-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes neo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neo-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes neo-gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-heartbeat {
+  animation: subtle-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-neo-float {
+  animation: neo-float 5.5s ease-in-out infinite;
+}
+
+.animate-neo-enter {
+  animation: neo-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: neo-toast-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.neo-skeleton {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.7) 25%, rgba(30, 41, 59, 0.85) 50%, rgba(15, 23, 42, 0.7) 75%);
+  background-size: 200% 100%;
+  animation: neo-gradient-shift 1.5s infinite linear;
+}
+
+/* Dark Leaflet Map Integration Tweaks */
+.leaflet-container {
+  background: #060b19 !important;
+  font-family: inherit !important;
+}
+
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%) saturate(0.85);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0b1328 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat,
+  .animate-neo-float,
+  .animate-neo-enter,
+  .animate-toast-in,
+  .neo-skeleton {
+    animation: none !important;
+  }
+
+  .neo-btn-magnetic:hover,
+  .neo-3d-chip:hover {
+    transform: none !important;
+  }
+}
